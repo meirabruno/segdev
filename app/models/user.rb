@@ -7,5 +7,8 @@ class User < ApplicationRecord
   ROLES = %w[admin operator user].freeze
 
   validates :name, presence: true
+  validates :role, presence: true
   validates :role, inclusion: { in: ROLES }
+
+  has_many :insurance_policies
 end

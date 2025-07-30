@@ -13,9 +13,9 @@ class DeviseCreateUsers < ActiveRecord::Migration[8.0]
 
       ## Rememberable
       t.datetime :remember_created_at
-      
-      t.string   :name
-      t.string   :role
+
+      t.string   :name, null: false, default: ""
+      t.string   :role, null: false, default: "user"
       t.timestamps null: false
     end
 
