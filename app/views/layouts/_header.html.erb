@@ -1,0 +1,17 @@
+<header class="p-3 text-bg-dark">
+  <div class="container">
+    <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+      <%= link_to "Segdev", authenticated_root_path, class: "d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none" %>
+      <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0"> 
+        <li>
+          <%= link_to "Apólices", authenticated_root_path, class: "nav-link px-2 text-secondary" %>
+        </li> 
+      </ul>
+      <div class="text-end">
+        <%= link_to "Sair", destroy_user_session_path, data: { turbo_method: :delete }, class: "btn btn-outline-light me-2" %>
+      </div>
+    </div>
+  </div>
+</header>
+
+

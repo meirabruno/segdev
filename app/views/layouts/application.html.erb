@@ -22,9 +22,11 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <p class="notice"><%= notice %></p>
-    <p class="alert"><%= alert %></p>
-    <%= yield %>
+  <body class="d-flex flex-column h-100">
+    <%= render 'layouts/header' %>
+    <%= render 'layouts/flash_messages' %>
+    <main class="flex-shrink-0">
+      <%= yield %>
+    </main>
   </body>
 </html>

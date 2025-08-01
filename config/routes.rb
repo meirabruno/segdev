@@ -13,11 +13,15 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   devise_scope :user do
     authenticated :user do
-      root 'home#index', as: :authenticated_root
+      root 'insurance_policies#index', as: :authenticated_root
     end
   
     unauthenticated do
       root 'devise/sessions#new', as: :unauthenticated_root
     end
   end
+
+  resource :insurance_policies, only: [:new, :create, :edit, :update]
+  get 'insurance_policy/:id/active', to: 'insurance_policies#active', as: :active_insurance_policies
+  get 'insurance_policy/:id/inactive', to: 'insurance_policies#inactive', as: :inactive_insurance_policies
 end

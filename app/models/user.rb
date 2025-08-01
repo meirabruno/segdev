@@ -11,4 +11,16 @@ class User < ApplicationRecord
   validates :role, inclusion: { in: ROLES }
 
   has_many :insurance_policies
+
+  def admin?
+    role == 'admin'
+  end
+
+  def operator?
+    role == 'operator'
+  end
+
+  def user?
+    role == 'user'
+  end
 end

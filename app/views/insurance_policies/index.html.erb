@@ -1,0 +1,55 @@
+<div class="container">
+  <div class="row">
+    <div class="col-6">
+      <h2 class="mt-4">Apólices</h2>
+    </div>
+    <div class="col-6 text-end">
+      <div class="mt-4">
+        <% if policy(InsurancePolicy).create? %>
+          <%= link_to "Nova Apólice", new_insurance_policies_path, class: "btn btn-primary" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12">
+      <div class="table-responsive small">
+        <table class="table table-striped table-hover">
+          <thead>
+            <tr>
+              <th scope="col">Cliente</th>
+              <th scope="col">Número</th>
+              <th scope="col">Status</th>
+              <th scope="col">Data de Início</th>
+              <th scope="col">Data de Fim</th>
+              <th scope="col">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @insurance_policies.each do |insurance_policy| %>
+              <tr>
+                <td><%= insurance_policy.user.name %></td>
+                <td><%= insurance_policy.number %></td>
+                <td><%= insurance_policy.status %></td>
+                <td><%= insurance_policy.start_date %></td>
+                <td><%= insurance_policy.end_date %></td>
+                <td>
+                  <div class="btn-group" role="group" aria-label="Actions">
+                    <% if policy(insurance_policy).update? %>
+                      <%= link_to "Editar", edit_insurance_policies_path(id: insurance_policy.id), class: "btn btn-primary" %>
+                    <% end %>
+                    <% if (insurance_policy.draft? || insurance_policy.inactive?) && policy(insurance_policy).active? %>
+                      <%= link_to "Ativar", active_insurance_policies_path(insurance_policy), class: "btn btn-primary" %>
+                    <% end %>
+                    <% if insurance_policy.active? && policy(insurance_policy).inactive? %>
+                      <%= link_to "Cancelar", inactive_insurance_policies_path(insurance_policy), class: "btn btn-primary" %>
+                    <% end %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+      </div>
+    </div>
+  </div>
+</div>

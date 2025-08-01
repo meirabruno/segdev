@@ -1,0 +1,45 @@
+<div class="container">
+  <div class="row">
+    <div class="col-6">
+      <h2 class="mt-4">Editar Apólice</h2>
+    </div>
+    <div class="col-6 text-end">
+      <div class="mt-4">
+        <%= link_to "Voltar", authenticated_root_path, class: "btn btn-secondary" %>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body">
+          <%= form_with model: @insurance_policy, url: insurance_policies_path(id: @insurance_policy.id), method: :patch, data: { turbo: false } do |form| %>
+            <div class="mb-3">
+              <%= form.label :number, class: "form-label" %>
+              <%= form.text_field :number, class: "form-control" %>
+            </div>
+            <div class="mb-3">
+              <%= form.label :status, class: "form-label" %>
+              <%= form.select :status, InsurancePolicy::STATUS, { include_blank: "Status" }, { class: "form-select" } %>
+            </div>
+            <div class="mb-3">
+              <%= form.label :user_id, class: "form-label" %>
+              <%= form.select :user_id, User.where(role: 'user').map { |user| [user.name, user.id] }, { include_blank: "Selecione o cliente" }, { class: "form-select" } %>
+            </div>
+            <div class="mb-3">
+              <%= form.label :start_date, class: "form-label" %>
+              <%= form.date_field :start_date, class: "form-control" %>
+            </div>
+            <div class="mb-3">
+              <%= form.label :end_date, class: "form-label" %>
+              <%= form.date_field :end_date, class: "form-control" %>
+            </div>
+            <div class="mb-3">
+              <%= form.submit "Salvar", class: "btn btn-primary" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
